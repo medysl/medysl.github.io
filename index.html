@@ -1,0 +1,389 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#10283b" />
+  <meta name="description" content="Portfolio of Medy Li — accounting, finance, experience, and data analytics projects." />
+  <title>Medy Li | Accounting, Finance & Analytics</title>
+
+  <!--
+    ACCT3112 PERSONAL WEBSITE — CUSTOMIZE THIS FIRST
+    ===================================================
+    1) Search for 'YOUR_GITHUB_USERNAME' near the bottom of this file and replace it.
+    2) Update projectRepo if you choose a different name for your final project repository.
+    3) Once your final project report is live, change projectPublished: false to true.
+    4) Add personal photos to the assets/ folder using the filenames shown on the website.
+    5) Edit the introductory text, experiences, project descriptions, and optional LinkedIn.
+
+    Layout adapted from the fixed-sidebar résumé approach of Start Bootstrap Resume,
+    one of the templates recommended in Prof. Kim's ACCT3112 instructions.
+    Original template: https://github.com/StartBootstrap/startbootstrap-resume
+    This is a fresh, self-contained customization with its own CSS and JavaScript;
+    no template downloads, dependencies, or build commands are necessary.
+  -->
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap');
+    :root {
+      --navy:#10283b; --navy-2:#193b50; --ink:#213341; --muted:#61707b;
+      --teal:#047d78; --teal-dark:#046661; --sand:#cfae77; --paper:#f8f9f7;
+      --white:#fff; --border:#e4e9e7; --pale:#ecf5f2; --shadow:0 20px 60px rgba(12,38,50,.075);
+      --sidebar:248px; --radius:22px;
+    }
+    *{box-sizing:border-box}
+    html{scroll-behavior:smooth}
+    body{margin:0;color:var(--ink);background:var(--paper);font-family:'DM Sans',system-ui,-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;font-size:15px;line-height:1.7}
+    a{color:inherit;text-decoration:none}
+    a:focus-visible,button:focus-visible{outline:3px solid #e0aa50;outline-offset:4px}
+    button{font:inherit}
+    h1,h2,h3,h4,p{margin-top:0}
+    h1,h2,h3,h4{font-family:'Manrope',system-ui,sans-serif;line-height:1.18;letter-spacing:-.045em}
+    h1{font-size:clamp(3.3rem,5.5vw,5.95rem);font-weight:800;letter-spacing:-.075em;margin-bottom:22px}
+    h2{font-size:clamp(2rem,3.4vw,3.05rem);font-weight:800;margin-bottom:14px}
+    h3{font-size:1.15rem;letter-spacing:-.027em;margin-bottom:8px}
+    p{color:var(--muted)}
+    .sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+    .sidebar{position:fixed;z-index:20;inset:0 auto 0 0;width:var(--sidebar);background:var(--navy);color:#d8e4e8;padding:38px 28px 29px;display:flex;flex-direction:column}
+    .brand{display:flex;align-items:center;gap:12px;margin-bottom:52px}
+    .brand-mark{height:43px;width:43px;border:1px solid rgba(255,255,255,.25);border-radius:13px;display:grid;place-items:center;color:#fff;font-weight:800;font-family:Manrope,sans-serif;letter-spacing:-.07em;font-size:1.1rem}
+    .brand strong{color:#fff;font:800 15px Manrope,sans-serif;line-height:1.2;display:block}
+    .brand small{font-size:10px;color:#9fb5bd;letter-spacing:.11em;text-transform:uppercase}
+    .sidebar .side-label{margin:0 0 12px 13px;color:#738f9c;font-size:10px;letter-spacing:.2em;text-transform:uppercase;font-weight:700}
+    .navlinks{display:flex;flex-direction:column;gap:6px}
+    .navlinks a{padding:11px 14px;border-radius:11px;font-size:13px;font-weight:700;color:#a9c0c9;transition:.2s}
+    .navlinks a:hover,.navlinks a.is-active{background:#244456;color:#fff}
+    .navlinks a span{color:#76bcb3;display:inline-block;width:29px;font-size:10px}
+    .sidebar-bottom{margin-top:auto;border-top:1px solid rgba(255,255,255,.11);padding-top:22px}
+    .sidebar-bottom .eyebrow{font-size:11px;color:#a8bfca;text-transform:uppercase;letter-spacing:.11em}
+    .sidebar-bottom strong{display:block;color:white;font-size:12px;margin-top:7px}
+    .sidebar-bottom p{font-size:11px;color:#8babb8;line-height:1.65;margin:7px 0 0}
+    .menu-toggle{display:none}
+    main{margin-left:var(--sidebar)}
+    .container{max-width:1160px;margin:0 auto;padding:0 5.4%}
+    section{scroll-margin-top:35px}
+    .hero{min-height:650px;background:radial-gradient(ellipse at 85% 8%,#dceee8 0%,transparent 34%),linear-gradient(155deg,#fafaf7 5%,#f0f5f1 100%);border-bottom:1px solid var(--border);overflow:hidden}
+    .hero-inner{display:grid;grid-template-columns:minmax(0,1.27fr) minmax(310px,.9fr);align-items:center;gap:6%;padding-top:94px;padding-bottom:87px}
+    .overline{font-size:11px;font-weight:800;letter-spacing:.20em;color:var(--teal);text-transform:uppercase;margin:0 0 24px}
+    .hero h1 .accent{color:var(--teal)}
+    .hero-lead{font-size:clamp(17px,1.9vw,20px);color:#47606c;line-height:1.8;max-width:570px;margin:0 0 28px}
+    .hero-kicker{display:flex;align-items:center;gap:11px;color:var(--muted);font-size:13px;margin:0 0 17px}
+    .hero-kicker::before{content:'';height:9px;width:9px;border-radius:50%;background:var(--teal);box-shadow:0 0 0 5px #dcefe9}
+    .button-group{display:flex;flex-wrap:wrap;gap:12px;margin:27px 0 34px}
+    .button{min-height:45px;display:inline-flex;align-items:center;justify-content:center;gap:12px;padding:11px 18px;border:1px solid var(--navy);border-radius:10px;color:#fff;background:var(--navy);font-weight:800;font-size:12px;line-height:1.4;transition:transform .2s,box-shadow .2s,background .2s;cursor:pointer}
+    .button:hover{transform:translateY(-2px);box-shadow:0 8px 20px #16344920}
+    .button-outline{color:var(--navy);background:transparent;border-color:#b5c8c9}
+    .button-outline:hover{background:white}
+    .button-light{background:#fff;color:var(--navy);border-color:#fff}
+    .button.is-disabled{opacity:.55;cursor:not-allowed;pointer-events:none}
+    .hero-meta{display:flex;flex-wrap:wrap;gap:11px 20px;margin-top:15px;color:#516975;font-size:12px}
+    .hero-meta strong{color:var(--navy)}
+    .portrait-wrap{position:relative;padding:20px 0 12px 24px}
+    .portrait-accent{position:absolute;z-index:0;inset:0 14px 30px 60px;border:2px solid var(--sand);border-radius:180px 180px 24px 24px;transform:rotate(6deg)}
+    .portrait{width:100%;min-height:440px;aspect-ratio:4/5;position:relative;z-index:1;border-radius:180px 180px 24px 24px;overflow:hidden;background:linear-gradient(145deg,#d7e8df,#c4d8d5 60%,#b6ced2);box-shadow:var(--shadow);border:7px solid #fff}
+    .portrait .photo-fallback{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:38px;color:var(--navy)}
+    .photo-fallback svg{width:85px;height:85px;opacity:.55;margin-bottom:18px}
+    .photo-fallback strong{font-family:Manrope,sans-serif;font-weight:800;font-size:20px;letter-spacing:-.03em}
+    .photo-fallback span{display:block;font-size:12px;line-height:1.8;margin-top:10px;color:#45616a}
+    .photo-fallback code{background:#ffffffaa;border-radius:5px;padding:2px 5px;font-size:11px}
+    .photo-image{height:100%;width:100%;object-fit:cover;object-position:center 30%;display:none}
+    .has-photo .photo-image{display:block}
+    .has-photo .photo-fallback{display:none}
+    .portrait-note{position:absolute;z-index:2;bottom:-5px;left:-8px;background:#fff;padding:13px 19px;border:1px solid var(--border);border-radius:12px;box-shadow:var(--shadow);font-size:11px;line-height:1.4;color:var(--navy);font-weight:800}
+    .portrait-note span{display:block;color:var(--teal);font-size:10px;text-transform:uppercase;letter-spacing:.12em;margin-bottom:4px}
+    .section{padding:88px 0;border-bottom:1px solid var(--border)}
+    .section-top{display:flex;justify-content:space-between;gap:25px;align-items:end;margin-bottom:38px}
+    .section-top .overline{margin-bottom:12px}
+    .section-description{max-width:620px;margin:0;font-size:15px}
+    .section-side{font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.1em;color:#8e9ea5;white-space:nowrap;padding-bottom:8px}
+    .about-layout{display:grid;grid-template-columns:1.25fr .75fr;gap:26px}
+    .about-main,.card,.fact-card,.experience-item,.education-item,.gallery-card{border:1px solid var(--border);background:var(--white);border-radius:var(--radius);box-shadow:0 8px 30px rgba(12,38,50,.025)}
+    .about-main{padding:36px 36px 24px}
+    .about-main p{font-size:15px;line-height:1.9;margin-bottom:16px}
+    .about-main p:last-child{margin-bottom:0}
+    .fact-stack{display:grid;grid-template-rows:1fr 1fr;gap:16px}
+    .fact-card{padding:25px 27px}
+    .fact-number{font-family:Manrope,sans-serif;letter-spacing:-.055em;font-size:26px;font-weight:800;color:var(--teal);margin:4px 0 5px}
+    .fact-card strong{font:800 12px Manrope,sans-serif;color:var(--navy)}
+    .fact-card p{font-size:12px;margin:7px 0 0}
+    .project-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
+    .project-card{padding:30px;display:flex;flex-direction:column;min-height:310px;position:relative;overflow:hidden}
+    .project-card.featured{grid-column:span 2;background:var(--navy);border-color:var(--navy);color:#fff;min-height:295px}
+    .project-card.featured::after{content:'';position:absolute;right:-70px;top:-165px;width:350px;height:350px;border:1px solid #487484;border-radius:50%;box-shadow:0 0 0 50px rgba(92,153,151,.08),0 0 0 102px rgba(92,153,151,.05);pointer-events:none}
+    .project-head{display:flex;align-items:center;justify-content:space-between;gap:15px;margin-bottom:24px}
+    .tag{border-radius:100px;display:inline-flex;align-items:center;padding:6px 10px;background:#eaf4f0;color:var(--teal-dark);font-size:10px;text-transform:uppercase;letter-spacing:.1em;font-weight:800;line-height:1.3}
+    .featured .tag{background:rgba(151,220,207,.15);color:#c9e5d8}
+    .project-index{font-size:11px;letter-spacing:.12em;font-weight:800;color:#9caeb5}
+    .project-card h3{font-size:25px;line-height:1.2;max-width:550px;margin-bottom:14px}
+    .project-card p{font-size:14px;max-width:620px;line-height:1.8}
+    .featured p{color:#b7cbd2}
+    .tools{display:flex;gap:7px;flex-wrap:wrap;margin:12px 0 26px}
+    .tools span{font-size:10px;font-weight:700;padding:5px 9px;border:1px solid #dce8e5;color:#627a7b;border-radius:5px}
+    .featured .tools span{color:#bad5d9;border-color:#456471}
+    .project-actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:auto;align-items:center;position:relative;z-index:1}
+    .project-actions a{font-size:12px;font-weight:800;color:var(--teal)}
+    .project-actions a:hover{text-decoration:underline}
+    .featured .project-actions a{color:#d7ecdd}
+    .project-actions a.is-disabled{color:#7c9199;pointer-events:none;text-decoration:none}
+    .project-note{display:flex;gap:10px;align-items:flex-start;background:#f3f6f4;border:1px dashed #c2d5ce;border-radius:12px;padding:15px 18px;margin-top:23px;color:#62747a;font-size:12px;line-height:1.7}
+    .project-note strong{color:#254d4c}
+    .experience-list{display:grid;gap:14px}
+    .experience-item{padding:26px 29px;display:grid;grid-template-columns:175px 1fr;gap:28px}
+    .experience-date{font-size:11px;color:var(--teal);letter-spacing:.08em;font-weight:800;text-transform:uppercase;padding-top:5px}
+    .experience-company{font-weight:800;color:var(--navy);font-size:13px;margin-bottom:5px}
+    .experience-item h3{font-size:19px;margin-bottom:12px}
+    .experience-item ul{margin:0;padding-left:18px;color:var(--muted);line-height:1.8;font-size:13px}
+    .experience-item li+li{margin-top:6px}
+    .education-grid{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+    .education-item{padding:30px}
+    .education-item .education-date{font-size:11px;color:var(--teal);font-weight:800;text-transform:uppercase;letter-spacing:.1em}
+    .education-item h3{font-size:20px;margin:14px 0 7px}
+    .education-item strong{color:var(--navy);font-size:13px}
+    .education-item p{font-size:13px;line-height:1.85;margin:10px 0 0}
+    .mini-columns{display:grid;grid-template-columns:1fr 1fr;gap:20px;margin-top:20px}
+    .mini-panel{padding:26px 28px;background:#ecf5f2;border-radius:18px}
+    .mini-panel h3{font-size:16px;color:#1a484b;margin-bottom:10px}
+    .mini-panel p{margin:0;color:#48686a;font-size:13px;line-height:1.8}
+    .skills{display:flex;flex-wrap:wrap;gap:9px;margin-top:21px}
+    .skill{background:white;border:1px solid #d9e7e2;padding:7px 12px;border-radius:7px;font-size:11px;font-weight:800;color:#355a5b}
+    .gallery-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+    .gallery-card{overflow:hidden}
+    .gallery-image{aspect-ratio:4/3;position:relative;background:linear-gradient(145deg,#e4ede7,#c7dcda);overflow:hidden}
+    .gallery-image .photo-fallback{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;flex-direction:column;text-align:center;padding:18px}
+    .gallery-image .photo-fallback svg{width:45px;height:45px;margin-bottom:7px}
+    .gallery-image .photo-fallback strong{font-size:13px}
+    .gallery-image .photo-fallback span{font-size:10px;margin-top:6px;line-height:1.65}
+    .gallery-caption{padding:18px 20px 19px}
+    .gallery-caption strong{color:var(--navy);display:block;font-size:13px}
+    .gallery-caption p{font-size:12px;margin:5px 0 0}
+    .contact-panel{background:var(--navy);color:white;border-radius:25px;padding:45px 50px;display:flex;align-items:center;justify-content:space-between;gap:25px}
+    .contact-panel .overline{color:#8fd6be;margin-bottom:9px}
+    .contact-panel h2{color:#fff;font-size:clamp(25px,2.6vw,38px);max-width:590px}
+    .contact-panel p{color:#b6cbd1;font-size:13px;margin:0}
+    .contact-actions{display:flex;flex-wrap:wrap;gap:10px;justify-content:flex-end}
+    footer{padding:30px 0 42px;color:#8a9aa2;font-size:11px}
+    .footer-flex{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+    @media(max-width:1120px){.hero-inner{grid-template-columns:1fr .8fr}.portrait{min-height:320px}.project-card{min-height:335px}.container{padding:0 5%}}
+    @media(max-width:890px){
+      :root{--sidebar:0px}
+      .sidebar{position:sticky;inset:0 0 auto 0;width:100%;height:70px;padding:12px 5%;flex-direction:row;align-items:center;justify-content:space-between}
+      .brand{margin:0}.side-label,.sidebar-bottom{display:none}
+      .menu-toggle{display:inline-flex;border:1px solid #507081;color:white;background:transparent;border-radius:9px;padding:8px 12px;cursor:pointer;font-weight:800;font-size:13px}
+      .navlinks{display:none;position:absolute;top:70px;left:0;right:0;background:var(--navy);padding:12px 5% 25px;box-shadow:0 12px 20px #081e3040}
+      .navlinks.open{display:flex}
+      .navlinks a{padding:10px}
+      main{margin-left:0}.hero-inner{padding-top:70px}.hero{min-height:0}
+      section{scroll-margin-top:85px}
+    }
+    @media(max-width:700px){
+      .hero-inner{grid-template-columns:1fr;gap:12px;padding-top:58px;padding-bottom:65px}
+      h1{font-size:clamp(3.2rem,12vw,5.5rem)}
+      .hero-lead{font-size:17px}
+      .portrait-wrap{width:min(100%,360px);margin:20px auto 0;padding-left:12px}
+      .portrait{min-height:380px}.section{padding:64px 0}
+      .section-top{align-items:start}.section-side{display:none}
+      .about-layout,.project-grid,.education-grid,.mini-columns,.gallery-grid{grid-template-columns:1fr}
+      .project-card.featured{grid-column:auto}
+      .experience-item{grid-template-columns:1fr;gap:5px;padding:24px}
+      .contact-panel{padding:31px 26px;flex-direction:column;align-items:flex-start}
+      .contact-actions{justify-content:flex-start}
+      .gallery-image{aspect-ratio:5/3}
+    }
+    @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*:before,*:after{transition:none!important;animation:none!important}}
+  </style>
+</head>
+<body>
+  <aside class="sidebar">
+    <a class="brand" href="#home" aria-label="Medy Li — Home">
+      <span class="brand-mark">ML</span><span><strong>MEDY LI</strong><small>Personal portfolio</small></span>
+    </a>
+    <button class="menu-toggle" id="menu-toggle" aria-label="Toggle navigation" aria-expanded="false" aria-controls="navigation">Menu ☰</button>
+    <nav class="navlinks" id="navigation" aria-label="Primary navigation">
+      <p class="side-label">Explore</p>
+      <a href="#home"><span>01</span> Home</a>
+      <a href="#about"><span>02</span> About</a>
+      <a href="#projects"><span>03</span> Projects</a>
+      <a href="#experience"><span>04</span> Experience</a>
+      <a href="#education"><span>05</span> Education</a>
+      <a href="#photos"><span>06</span> Moments</a>
+      <a href="#contact"><span>07</span> Connect</a>
+    </nav>
+    <div class="sidebar-bottom">
+      <div class="eyebrow">Current focus</div>
+      <strong>Accounting & Data Analytics</strong>
+      <p>ACCT3112 • The University of Hong Kong</p>
+    </div>
+  </aside>
+  <main>
+    <section class="hero" id="home">
+      <div class="container hero-inner">
+        <div>
+          <p class="overline">Accounting · Finance · Analytics</p>
+          <p class="hero-kicker">Hello, I'm Medy.</p>
+          <h1>Making sense<br>of <span class="accent">the numbers.</span></h1>
+          <p class="hero-lead">I'm an Accounting and Finance undergraduate at The University of Hong Kong, interested in turning financial information and data into insights that inform better decisions.</p>
+          <div class="button-group">
+            <a class="button" href="#projects">Explore my projects <span aria-hidden="true">↗</span></a>
+            <a class="button button-outline" href="#photos">A little about me <span aria-hidden="true">↗</span></a>
+          </div>
+          <div class="hero-meta"><span><strong>HKU</strong> · BBA (Accounting & Finance)</span><span><strong>Expected graduation</strong> · 2027</span></div>
+        </div>
+        <div class="portrait-wrap">
+          <div class="portrait-accent" aria-hidden="true"></div>
+          <div class="portrait" data-photo="assets/profile.jpg">
+            <img class="photo-image" alt="Portrait of Medy Li" />
+            <div class="photo-fallback">
+              <svg viewBox="0 0 100 100" fill="none" aria-hidden="true"><circle cx="50" cy="32" r="18" stroke="currentColor" stroke-width="3"/><path d="M18 90c1-22 13-34 32-34s31 12 32 34" stroke="currentColor" stroke-width="3" stroke-linecap="round"/></svg>
+              <strong>Your photo here</strong>
+              <span>Add a clear headshot as<br><code>assets/profile.jpg</code></span>
+            </div>
+          </div>
+          <div class="portrait-note"><span>Personal portfolio</span> The person behind the analysis</div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="about">
+      <div class="container">
+        <div class="section-top"><div><p class="overline">01 / Introduction</p><h2>A little about me</h2><p class="section-description">An interest in how business decisions, accounting information, and analysis meet.</p></div><span class="section-side">Based in Hong Kong</span></div>
+        <div class="about-layout">
+          <div class="about-main">
+            <p>I'm <strong>Medy Li</strong>, currently pursuing a Bachelor of Business Administration in Accounting and Finance at <strong>The University of Hong Kong</strong>. My studies have brought me into financial analysis, data management, and practical business problems.</p>
+            <p>Through internships in treasury, corporate advisory, and tax administration, I have had opportunities to see how financial information is reviewed and used in professional settings. I also spent a semester at Nanyang Technological University in Singapore, where I studied investments, equity valuation, and management decision tools.</p>
+            <p>This website brings together my experience and selected coursework in <strong>R programming and financial data analytics</strong>. My project summaries are works in progress, and I will update them as the analyses are finalized.</p>
+          </div>
+          <div class="fact-stack">
+            <div class="fact-card"><strong>ACADEMIC PATH</strong><div class="fact-number">HKU → NTU</div><p>Accounting and Finance at HKU, with an exchange semester at Nanyang Business School.</p></div>
+            <div class="fact-card"><strong>PROFESSIONAL EXPERIENCE</strong><div class="fact-number">2024–2026</div><p>Internship experience in tax administration, corporate advisory, and treasury.</p></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="projects">
+      <div class="container">
+        <div class="section-top"><div><p class="overline">02 / Selected work</p><h2>Projects & analysis</h2><p class="section-description">Some of the questions I've explored through R, accounting data, and financial analysis.</p></div><span class="section-side">Academic portfolio</span></div>
+        <div class="project-grid">
+          <article class="card project-card featured">
+            <div class="project-head"><span class="tag">ACCT3112 · Final project</span><span class="project-index">FEATURED</span></div>
+            <h3>Director Tenure & Board Refreshment</h3>
+            <p>Investigating whether average director tenure has a nonlinear relationship with subsequent firm profitability, and exploring its association with earnings quality and future stock returns. The project combines corporate governance and financial data for empirical analysis.</p>
+            <div class="tools"><span>R</span><span>ISS Directors</span><span>Compustat</span><span>CRSP</span><span>Regression analysis</span></div>
+            <div class="project-actions"><a data-site-link="projectLive" href="#projects">Live report ↗</a><a data-site-link="projectCode" href="#projects">GitHub repository ↗</a></div>
+          </article>
+          <article class="card project-card">
+            <div class="project-head"><span class="tag">R · Coursework</span><span class="project-index">01</span></div>
+            <h3>Analyzing Congressional Trading</h3>
+            <p>Working with disclosed congressional transactions and stock-price data to examine trading patterns, clean inconsistent records, and compare trading performance against a market benchmark.</p>
+            <div class="tools"><span>R</span><span>Data cleaning</span><span>Stock returns</span></div>
+            <div class="project-actions"><span style="font-size:12px;color:#8b9a9c;font-weight:800">Portfolio entry · Details to be added</span></div>
+          </article>
+          <article class="card project-card">
+            <div class="project-head"><span class="tag">R · Coursework</span><span class="project-index">02</span></div>
+            <h3>Revisiting the Accruals Anomaly</h3>
+            <p>Exploring how accounting accruals relate to subsequent stock returns, using financial-statement components and portfolio comparisons to examine return patterns over time.</p>
+            <div class="tools"><span>R</span><span>Financial statements</span><span>Portfolio analysis</span></div>
+            <div class="project-actions"><span style="font-size:12px;color:#8b9a9c;font-weight:800">Portfolio entry · Details to be added</span></div>
+          </article>
+        </div>
+        <div class="project-note"><span aria-hidden="true">ℹ</span><div><strong>Before submitting:</strong> Publish your ACCT3112 report in a <em>separate public GitHub repository</em>, set the GitHub username and repository name in this file, and switch <code>projectPublished</code> to <code>true</code>. Only publish your own code and permissible outputs — never licensed WRDS/Compustat/CRSP datasets.</div></div>
+      </div>
+    </section>
+
+    <section class="section" id="experience">
+      <div class="container">
+        <div class="section-top"><div><p class="overline">03 / Professional background</p><h2>Experience</h2><p class="section-description">Practical exposure to treasury operations, advisory work, tax administration, and teaching.</p></div><span class="section-side">Experience highlights</span></div>
+        <div class="experience-list">
+          <article class="experience-item"><div class="experience-date">Jun – Aug 2026</div><div><div class="experience-company">Airport Authority Hong Kong</div><h3>Summer Trainee · Treasury Department</h3><ul><li>Participated in preparation for an AI-integrated short-term cash-flow forecasting system.</li><li>Validated outcomes of an AI-integrated deposit-making system and assisted with user acceptance testing for an Oracle ERP Procure-to-Pay upgrade.</li><li>Placed second runner-up in an intern project proposing improvements to the airport passenger experience.</li></ul></div></article>
+          <article class="experience-item"><div class="experience-date">Jun – Aug 2025</div><div><div class="experience-company">Acclime Advisory Services (formerly RSM Hong Kong)</div><h3>Intern · Corporate Advisory Services</h3><ul><li>Assisted in bankruptcy-related work, including dividend distributions and correspondence.</li><li>Conducted legal research on probate administration and liquidation matters.</li><li>Supported liquidation analysis and forensic accounting work relating to listed companies.</li></ul></div></article>
+          <article class="experience-item"><div class="experience-date">Jun – Aug 2024</div><div><div class="experience-company">Inland Revenue Department, HKSAR</div><h3>Summer Intern</h3><ul><li>Reviewed de-registration cases and details of untraceable businesses.</li><li>Assisted with screening and processing profits-tax returns and related financial information.</li></ul></div></article>
+          <article class="experience-item"><div class="experience-date">May 2023 – Jun 2024</div><div><div class="experience-company">Alpha Plus Education Limited</div><h3>Part-time Tutor</h3><ul><li>Taught English to primary and junior-secondary students, including students with dyslexia.</li></ul></div></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="education">
+      <div class="container">
+        <div class="section-top"><div><p class="overline">04 / Education & leadership</p><h2>Beyond the classroom</h2><p class="section-description">Academic foundations, international learning, and extracurricular experiences.</p></div></div>
+        <div class="education-grid">
+          <article class="education-item"><div class="education-date">Sep 2023 – Jul 2027 (expected)</div><h3>The University of Hong Kong</h3><strong>BBA (Accounting and Finance)</strong><p>Undergraduate studies in accounting and finance, including analytical coursework involving R and financial datasets.</p></article>
+          <article class="education-item"><div class="education-date">Jan – May 2026</div><h3>Nanyang Technological University</h3><strong>Exchange · Nanyang Business School</strong><p>Studied Investments, Equity Valuation, and Management Decision Tools during a semester in Singapore.</p></article>
+        </div>
+        <div class="mini-columns">
+          <div class="mini-panel"><h3>Leadership & recognition</h3><p>Student Academic Adviser, HKU Business School (2025–present). Finalist and Merit Awardee, Hong Kong Securities and Investment Institute Case Competition 2025, including a sponsor-selected Best Performer recognition during Stage 1.</p></div>
+          <div class="mini-panel"><h3>Skills & languages</h3><p>Experience with Microsoft Office, R-based analytical coursework, and introductory Power BI. Cantonese and Mandarin (native), English (IELTS 8.0 / CEFR C1), and conversational Korean.</p><div class="skills"><span class="skill">R & tidyverse</span><span class="skill">Excel</span><span class="skill">Financial analysis</span><span class="skill">PowerPoint</span><span class="skill">Power BI</span></div></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="photos">
+      <div class="container">
+        <div class="section-top"><div><p class="overline">05 / Personal moments</p><h2>Life in snapshots</h2><p class="section-description">A space for a few genuine moments from university, professional life, and beyond — including photos that help my professor put a face to the name.</p></div><span class="section-side">Add your own photos</span></div>
+        <div class="gallery-grid">
+          <article class="gallery-card"><div class="gallery-image" data-photo="assets/hku-life.jpg"><img class="photo-image" alt="Medy at university" loading="lazy" /><div class="photo-fallback"><svg viewBox="0 0 60 60" fill="none" aria-hidden="true"><rect x="5" y="10" width="50" height="39" rx="4" stroke="currentColor" stroke-width="2"/><circle cx="20" cy="24" r="5" stroke="currentColor" stroke-width="2"/><path d="M8 44 23 30l10 10 9-8 10 12" stroke="currentColor" stroke-width="2"/></svg><strong>University photo</strong><span><code>assets/hku-life.jpg</code></span></div></div><div class="gallery-caption"><strong>At HKU</strong><p>My university experience and the people along the way.</p></div></article>
+          <article class="gallery-card"><div class="gallery-image" data-photo="assets/career-moment.jpg"><img class="photo-image" alt="Medy at a professional or academic event" loading="lazy" /><div class="photo-fallback"><svg viewBox="0 0 60 60" fill="none" aria-hidden="true"><rect x="5" y="10" width="50" height="39" rx="4" stroke="currentColor" stroke-width="2"/><circle cx="20" cy="24" r="5" stroke="currentColor" stroke-width="2"/><path d="M8 44 23 30l10 10 9-8 10 12" stroke="currentColor" stroke-width="2"/></svg><strong>Career / event photo</strong><span><code>assets/career-moment.jpg</code></span></div></div><div class="gallery-caption"><strong>Learning through experience</strong><p>A memorable internship, competition, or event.</p></div></article>
+          <article class="gallery-card"><div class="gallery-image" data-photo="assets/beyond-class.jpg"><img class="photo-image" alt="Medy outside the classroom" loading="lazy" /><div class="photo-fallback"><svg viewBox="0 0 60 60" fill="none" aria-hidden="true"><rect x="5" y="10" width="50" height="39" rx="4" stroke="currentColor" stroke-width="2"/><circle cx="20" cy="24" r="5" stroke="currentColor" stroke-width="2"/><path d="M8 44 23 30l10 10 9-8 10 12" stroke="currentColor" stroke-width="2"/></svg><strong>Personal photo</strong><span><code>assets/beyond-class.jpg</code></span></div></div><div class="gallery-caption"><strong>Outside the classroom</strong><p>A glimpse of life beyond accounting and finance.</p></div></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="contact" style="border-bottom:0;padding-bottom:55px">
+      <div class="container">
+        <div class="contact-panel"><div><p class="overline">06 / Connect</p><h2>Interested in my work?</h2><p>Explore my code or take a look at a public version of my résumé.</p></div><div class="contact-actions"><a class="button button-light" data-site-link="profile" href="#contact">GitHub profile ↗</a><a class="button button-outline" style="color:#fff;border-color:#668294" href="assets/public-resume.pdf" target="_blank" rel="noopener noreferrer">View résumé ↗</a></div></div>
+      </div>
+    </section>
+    <footer><div class="container footer-flex"><span>© <span id="current-year">2026</span> Medy Li. Built for ACCT3112 and beyond.</span><span>Inspired by the Start Bootstrap Resume layout · Designed for GitHub Pages</span></div></footer>
+  </main>
+  <script>
+    // ================================================================
+    // START EDITING HERE. The only required values for GitHub links:
+    // ================================================================
+    const PERSONAL_SITE_CONFIG = {
+      githubUsername: 'YOUR_GITHUB_USERNAME',
+      projectRepo: 'director-tenure-board-refreshment',
+      projectPublished: false, // Change to true only AFTER your report is online.
+      linkedInUrl: ''            // Optional. Not displayed by default.
+    };
+    // ================================================================
+    const isConfigured = PERSONAL_SITE_CONFIG.githubUsername && !PERSONAL_SITE_CONFIG.githubUsername.includes('YOUR_');
+    const u = PERSONAL_SITE_CONFIG.githubUsername.trim();
+    const repo = PERSONAL_SITE_CONFIG.projectRepo.trim();
+    const links = {
+      profile: isConfigured ? `https://github.com/${encodeURIComponent(u)}` : null,
+      projectCode: isConfigured && PERSONAL_SITE_CONFIG.projectPublished ? `https://github.com/${encodeURIComponent(u)}/${encodeURIComponent(repo)}` : null,
+      projectLive: isConfigured && PERSONAL_SITE_CONFIG.projectPublished ? `https://${u}.github.io/${encodeURIComponent(repo)}/` : null
+    };
+    document.querySelectorAll('[data-site-link]').forEach(a => {
+      const kind = a.dataset.siteLink;
+      if (links[kind]) {
+        a.href = links[kind]; a.target = '_blank'; a.rel = 'noopener noreferrer';
+      } else {
+        a.removeAttribute('href'); a.classList.add('is-disabled'); a.setAttribute('aria-disabled', 'true');
+        if (kind === 'profile') { a.textContent = 'Add your GitHub username'; }
+        if (kind === 'projectLive') { a.textContent = 'Live report — pending'; }
+        if (kind === 'projectCode') { a.textContent = 'Repository link — pending'; }
+      }
+    });
+    // Load user-provided images only if the corresponding file exists.
+    document.querySelectorAll('[data-photo]').forEach(frame => {
+      const path = frame.dataset.photo; const target = frame.querySelector('img');
+      const probe = new Image();
+      probe.onload = () => { target.src = path; frame.classList.add('has-photo'); };
+      probe.src = path;
+    });
+    document.getElementById('current-year').textContent = new Date().getFullYear();
+    const menu = document.getElementById('menu-toggle');
+    const nav = document.getElementById('navigation');
+    menu.addEventListener('click', () => { const open = nav.classList.toggle('open'); menu.setAttribute('aria-expanded', String(open)); });
+    nav.querySelectorAll('a').forEach(a => a.addEventListener('click', () => { nav.classList.remove('open'); menu.setAttribute('aria-expanded', 'false'); }));
+    const navLinks = [...nav.querySelectorAll('a')];
+    if ('IntersectionObserver' in window) {
+      const obs = new IntersectionObserver(entries => {
+        for (const entry of entries) if (entry.isIntersecting) {
+          navLinks.forEach(link => link.classList.toggle('is-active', link.getAttribute('href') === '#' + entry.target.id));
+        }
+      }, { rootMargin: '-20% 0px -65% 0px' });
+      document.querySelectorAll('main section[id]').forEach(sec => obs.observe(sec));
+    }
+  </script>
+</body>
+</html>
